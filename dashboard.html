@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard - Finance Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Dashboard</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Total Expense</h3>
+        <p>₹ {{ summary.total_expense | round(2) if summary.total_expense else 0 }}</p>
+      </div>
+      <div class="card">
+        <h3>Predicted Next Month</h3>
+        <p>₹ {{ summary.predicted_next_month | round(2) if summary.predicted_next_month else 0 }}</p>
+      </div>
+    </div>
+    <div class="charts">
+      {% if images.by_category %}
+        <div class="chart"><h4>By Category</h4><img src="{{ url_for('images', filename=images.by_category) }}"></div>
+      {% endif %}
+      {% if images.monthly %}
+        <div class="chart"><h4>Monthly</h4><img src="{{ url_for('images', filename=images.monthly) }}"></div>
+      {% endif %}
+      {% if images.prediction %}
+        <div class="chart"><h4>Prediction</h4><img src="{{ url_for('images', filename=images.prediction) }}"></div>
+      {% endif %}
+    </div>
+    <p><a href="{{ url_for('index') }}">Home</a> · <a href="{{ url_for('upload') }}">Upload</a></p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Upload CSV - Finance Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Upload CSV of transactions</h2>
+    <form method="POST" enctype="multipart/form-data">
+      <input type="file" name="file" accept=".csv" required>
+      <button class="btn" type="submit">Upload</button>
+    </form>
+    <hr>
+    <h3>Add Transaction Manually</h3>
+    <form method="POST" action="{{ url_for('add') }}">
+      <input name="date" placeholder="YYYY-MM-DD">
+      <input name="description" placeholder="Description">
+      <input name="amount" placeholder="Amount">
+      <select name="category">
+        <option value="">Auto</option>
+        <option>food</option>
+        <option>travel</option>
+        <option>bills</option>
+        <option>shopping</option>
+        <option>others</option>
+      </select>
+      <button class="btn" type="submit">Add</button>
+    </form>
+    <p><a href="{{ url_for('index') }}">Home</a></p>
+  </div>
+</body>
+</html>
